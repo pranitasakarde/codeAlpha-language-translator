@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> TranslateX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="logo">文</div><div><h1>TranslateX</h1><span>Smart language translator</span></div></div>
+    <div class="status"><i></i> Online Translator</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="pill">✦ AI-powered language assistant</div>
+      <h2>Break language barriers.<br><b>Translate instantly.</b></h2>
+      <p>Enter your text, choose a language, and get a clear translation in seconds.</p>
+    </section>
+
+    <section class="translator-card">
+      <div class="panel">
+        <div class="panel-top">
+          <label>YOUR TEXT</label>
+          <button class="mini" onclick="clearText()">Clear</button>
+        </div>
+        <textarea id="source" maxlength="3000" placeholder="Type or paste your text here..."></textarea>
+        <div class="bottom"><span id="count">0 / 3000</span><button class="speak" onclick="speakSource()">🔊 Listen</button></div>
+      </div>
+
+      <button class="swap" onclick="swapLanguages()" title="Swap languages">⇄</button>
+
+      <div class="panel output">
+        <div class="panel-top">
+          <label>TRANSLATION</label>
+          <button class="mini" onclick="copyResult()">Copy</button>
+        </div>
+        <div id="result" class="result"><span class="placeholder">Your translation will appear here...</span></div>
+        <div class="bottom"><span id="targetLabel">English</span><button class="speak" onclick="speakResult()">🔊 Listen</button></div>
+      </div>
+
+      <div class="controls">
+        <div class="select-wrap"><label>Translate to</label>
+          <select id="target">
+            {% for name, code in languages.items() %}
+            <option value="{{name}}" {% if name == "English" %}selected{% endif %}>{{name}}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <button class="translate-btn" onclick="translateText()"><span>Translate</span><span>→</span></button>
+      </div>
+      <div id="message" class="message"></div>
+    </section>
+
+    <div class="features">
+      <div><b>🌍 20+</b><span>Languages</span></div>
+      <div><b>⚡ Instant</b><span>Fast translation</span></div>
+      <div><b>🔒 Simple</b><span>Easy to use</span></div>
+    </div>
+  </main>
+  <footer>translateText • Translation made simple</footer>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
